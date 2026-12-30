@@ -1,0 +1,241 @@
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  color: #222;
+  background: #fff;
+}
+
+[hidden] { display: none !important; }
+a { color: #222; }
+.wadah { max-width: 1000px; margin: 0 auto; padding: 24px; }
+
+/* Halaman: hanya yang aktif yang tampil */
+.halaman { display: none; }
+.halaman.aktif { display: block; }
+.halaman.tengah.aktif { display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 24px; }
+
+/* Navbar */
+.navbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 16px 24px;
+  border-bottom: 2px solid #555;
+}
+.logo { font-weight: bold; text-decoration: none; }
+.navbar nav, #menu-tamu, #menu-user { display: flex; flex-wrap: wrap; align-items: center; gap: 20px; }
+
+/* Tombol */
+.btn {
+  display: inline-block;
+  padding: 10px 18px;
+  font: bold 14px Arial, sans-serif;
+  color: #222;
+  background: #fff;
+  border: 2px solid #444;
+  border-radius: 4px;
+  text-decoration: none;
+  cursor: pointer;
+}
+.btn-gelap { color: #fff; background: #333; }
+.penuh { width: 100%; margin-top: 8px; }
+.tautan { padding: 0; font: inherit; color: #222; background: none; border: 0; text-decoration: underline; cursor: pointer; }
+
+/* Kartu & placeholder */
+.kartu { border: 2px solid #444; border-radius: 4px; padding: 16px; }
+.kotak-gambar {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #e4e4e4;
+  border: 2px dashed #777;
+  color: #444;
+}
+
+dialog.lw-alert {
+  border: none;
+  border-radius: 12px;
+  padding: 0;
+  max-width: 380px;
+  width: 90%;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+}
+
+dialog.lw-alert::backdrop {
+  background: rgba(0, 0, 0, 0.45);
+}
+
+.lw-alert-box {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.lw-alert-header strong {
+  font-size: 1.1rem;
+}
+
+.lw-alert-sukses .lw-alert-header strong { color: #198754; }
+.lw-alert-error .lw-alert-header strong  { color: #dc3545; }
+.lw-alert-info .lw-alert-header strong   { color: #0d6efd; }
+
+.lw-alert-aksi {
+  display: flex;
+  justify-content: flex-end;
+}
+
+
+/* Carousel geser */
+.carousel-wadah {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.grid.carousel {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  gap: 16px;
+  padding-bottom: 6px;
+  flex: 1;
+}
+
+.grid.carousel > .kartu {
+  flex: 0 0 280px;
+  scroll-snap-align: start;
+}
+
+.media-video {
+  width: 100%;
+  max-height: 280px;
+  border-radius: 8px;
+  background: #102c3d;
+}
+
+.aksi-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.aksi-bar input[type="search"] {
+  flex: 1;
+  min-width: 220px;
+}
+
+.menu-admin.aktif-menu {
+  font-weight: bold;
+  text-decoration: underline;
+}
+
+.banner { height: 180px; }
+.galeri { height: 240px; }
+.peta { height: 110px; }
+
+.cari { display: flex; gap: 10px; margin: 16px 0; }
+.cari input { flex: 1; }
+
+.filter { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.grid .kartu { padding: 10px; text-decoration: none; }
+.grid .kotak-gambar { height: 100px; margin-bottom: 10px; }
+.grid p { margin: 6px 0 0; }
+
+/* Form */
+label { display: block; margin: 10px 0 4px; font-size: 14px; }
+input, select {
+  width: 100%;
+  padding: 10px;
+  font-size: 14px;
+  border: 2px solid #444;
+  border-radius: 4px;
+}
+.form-akun { width: 100%; max-width: 340px; padding: 26px; }
+.form-akun h2 { margin-top: 0; }
+.rata-tengah { text-align: center; font-size: 14px; }
+.pesan { font-size: 14px; font-weight: bold; }
+
+/* Detail */
+.detail { display: grid; grid-template-columns: 1.6fr 1fr; gap: 20px; }
+.panel-pesan h3 { margin-top: 4px; }
+
+/* Admin */
+.halaman.admin.aktif { display: grid; grid-template-columns: 180px 1fr; min-height: 100vh; }
+.admin aside { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; padding: 20px; border-right: 2px solid #555; }
+.admin section { padding: 8px 24px; min-width: 0; }
+.statistik { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 16px; }
+.statistik b { display: block; font-size: 22px; margin-top: 4px; }
+.tabel-wadah { overflow-x: auto; margin-top: 18px; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th, td { border: 1px solid #444; padding: 9px; text-align: left; }
+
+dialog { width: min(340px, 90vw); border: 2px solid #444; border-radius: 6px; padding: 20px; }
+.aksi-dialog { display: flex; justify-content: flex-end; gap: 10px; margin-top: 16px; }
+
+/* Preview Foto */
+.preview-foto {
+  height: 140px;
+  margin-top: 12px;
+}
+
+.thumb-admin {
+  width: 64px;
+  height: 44px;
+  object-fit: cover;
+  border-radius: 6px;
+  display: block;
+}
+
+/* Layar HP */
+@media (max-width: 700px) {
+  .grid, .detail, .statistik { grid-template-columns: 1fr; }
+  .halaman.admin.aktif { display: block; }
+  .admin aside { flex-direction: row; flex-wrap: wrap; border-right: 0; border-bottom: 2px solid #555; }
+}
+
+/* ===== Tema biru muda & abu-abu ===== */
+:root { --biru: #5bb8e8; --biru-tua: #1f6f9c; --biru-pucat: #e3f4fd; --abu: #eef1f4; --abu-garis: #cfd6dd; --teks: #2f3b45; }
+body { background: var(--abu); color: var(--teks); }
+a, .tautan { color: var(--biru-tua); }
+h1, h2, h3 { color: var(--biru-tua); }
+.navbar { max-width: none; padding-inline: max(24px, calc((100% - 952px) / 2)); background: var(--biru-pucat); border-bottom: 3px solid var(--biru); }
+.navbar a { text-decoration: none; font-weight: bold; }
+.btn { color: var(--biru-tua); border-color: var(--biru); border-radius: 8px; }
+.btn:hover { background: var(--biru-pucat); }
+.btn-gelap, .navbar a.btn-gelap { color: #fff; background: var(--biru-tua); border-color: var(--biru-tua); }
+.btn-gelap:hover { background: #185a80; }
+.kartu, dialog { background: #fff; border: 1px solid var(--abu-garis); border-radius: 12px; box-shadow: 0 3px 10px rgba(47, 59, 69, .08); }
+input, select { border: 1px solid #aab5bf; border-radius: 8px; background: #fff; }
+input:focus, select:focus { outline: 3px solid var(--biru); border-color: transparent; }
+.kotak-gambar { background: var(--abu); border: 0; border-radius: 8px; overflow: hidden; text-align: center; }
+.kotak-gambar img { width: 100%; height: 100%; object-fit: cover; }
+.grid .kotak-gambar { height: 160px; }
+.galeri { height: 320px; }
+.peta { border: 2px dashed var(--biru); background: var(--biru-pucat); }
+.sumber { display: inline-block; font-size: 12px; margin-top: 4px; }
+.banner {
+  display: flex; align-items: flex-end; min-height: 260px; border-radius: 14px; overflow: hidden;
+  background: var(--biru-tua) url("https://commons.wikimedia.org/wiki/Special:FilePath/Mount%20Bromo%20at%20sunrise%2C%20showing%20its%20volcanoes%20and%20Mount%20Semeru%20(background).jpg?width=1280") center / cover;
+}
+.banner-teks { width: 100%; padding: 14px 22px; color: #fff; background: rgba(20, 70, 100, .72); }
+.banner-teks h1 { color: #fff; margin: 0 0 4px; }
+.banner-teks p { margin: 0; }
+.admin { background: var(--abu); }
+.admin aside { background: var(--biru-pucat); border-color: var(--biru); }
+.statistik .kartu { border-top: 5px solid var(--biru); }
+table { background: #fff; }
+th { background: var(--biru); color: #102c3d; }
+th, td { border-color: var(--abu-garis); }
+tbody tr:nth-child(even) { background: var(--abu); }

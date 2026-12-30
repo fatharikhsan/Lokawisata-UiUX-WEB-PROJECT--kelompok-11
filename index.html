@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LokaWisata - Pengunjung</title>
+  <link rel="stylesheet" href="css/lokawisata.css">
+</head>
+<body>
+
+  <header class="navbar" id="navbar">
+    <a href="#beranda" class="logo"> Loka<br>Wisata</a> 
+    <nav>
+      <a href="#beranda">Beranda</a>
+      <a href="#destinasi">Destinasi</a>
+      <a href="#tentang">Tentang</a>
+      <span id="menu-tamu">
+        <a href="#login" class="btn">Login</a>
+        <a href="#registrasi" class="btn btn-gelap">Registrasi</a>
+      </span>
+      <span id="menu-user" hidden>
+        <a href="admin.html" class="btn" id="link-admin" hidden>Dashboard Admin</a>
+        <a href="#riwayat" id="link-riwayat">Tiket Saya</a>
+        <span id="nama-user"></span>
+        <button type="button" class="btn" id="btn-keluar">Keluar</button>
+      </span>
+    </nav>
+  </header>
+
+  <!-- Beranda -->
+  <main class="halaman wadah" id="beranda">
+    <div class="banner">
+      <div class="banner-teks">
+        <h1>Jelajahi Wisata Indonesia</h1>
+        <p>Pesan tiket Ragunan, museum, pegunungan, dan lainnya.</p>
+      </div>
+    </div>
+    <div class="carousel-wadah">
+      <button type="button" class="btn" id="prev-populer" aria-label="Sebelumnya">&lt;</button>
+      <div class="grid carousel" id="daftar-populer"></div>
+      <button type="button" class="btn" id="next-populer" aria-label="Berikutnya">&gt;</button>
+    </div>
+
+    <form class="cari" id="form-cari">
+      <input type="search" id="input-cari" placeholder="Cari destinasi..." aria-label="Cari destinasi">
+      <button class="btn btn-gelap">Cari</button>
+    </form>
+
+    <h3>Destinasi</h3>
+    <div class="grid" id="daftar-destinasi-beranda"></div>
+
+    <h3>Paket &amp; Promo Aktif</h3>
+    <div class="grid" id="daftar-paket"></div>
+  </main>
+
+  <!-- Daftar destinasi -->
+  <main class="halaman wadah" id="destinasi">
+    <h1>Daftar Destinasi</h1>
+    <div class="filter" id="filter">
+      <button type="button" class="btn btn-gelap" data-kategori="Semua">Semua</button>
+      <button type="button" class="btn" data-kategori="Alam">Alam</button>
+      <button type="button" class="btn" data-kategori="Budaya">Budaya</button>
+      <button type="button" class="btn" data-kategori="Kuliner">Kuliner</button>
+    </div>
+    <div class="grid" id="daftar-destinasi"></div>
+  </main>
+
+  <!-- Detail destinasi + pesan tiket -->
+  <main class="halaman wadah" id="detail">
+    <h1 id="detail-nama"></h1>
+    <div class="detail">
+      <section>
+        <div class="kotak-gambar galeri" id="detail-foto"></div>
+        <a class="sumber" id="detail-sumber" target="_blank" rel="noopener">Sumber foto &amp; lisensi: Wikimedia Commons</a>
+        <h3>Deskripsi</h3>
+        <p id="detail-deskripsi"></p>
+        <div class="kotak-gambar peta">[ Peta lokasi ]</div>
+      </section>
+      <form class="kartu panel-pesan" id="form-pesan">
+        <h3>Pesan Tiket</h3>
+        <label for="tanggal">Tanggal kunjungan</label>
+        <input type="date" id="tanggal" required>
+        <label for="jumlah">Jumlah orang</label>
+        <input type="number" id="jumlah" min="1" step="1" required>
+        <p>Total: <strong id="total">Rp 0</strong></p>
+        <button class="btn btn-gelap penuh">Pesan Sekarang</button>
+        <p class="pesan" id="pesan-tiket" role="status"></p>
+      </form>
+    </div>
+  </main>
+
+  <!-- Riwayat tiket user -->
+  <main class="halaman wadah" id="riwayat">
+    <h1>Tiket Saya</h1>
+    <p>Daftar tiket wisata yang sudah kamu pesan.</p>
+    <div class="tabel-wadah">
+      <table>
+        <thead>
+          <tr>
+            <th>Kode Booking</th>
+            <th>Destinasi</th>
+            <th>Tanggal</th>
+            <th>Jumlah</th>
+            <th>Total</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="tabel-riwayat"></tbody>
+      </table>
+    </div>
+  </main>
+
+  <!-- Tentang -->
+  <main class="halaman wadah" id="tentang">
+    <h1>Tentang</h1>
+    <p>LokaWisata adalah sistem informasi untuk mencari destinasi wisata dan memesan tiket.</p>
+    <h3>Video / Media Wisata</h3>
+        <video id="detail-video" controls preload="metadata" class="media-video">
+          <p>Browser tidak mendukung pemutaran video, atau media belum tersedia.</p>
+        </video>
+  </main>
+
+  <!-- Login -->
+  <main class="halaman tengah" id="login">
+    <form class="kartu form-akun" id="form-login">
+      <h2>Login</h2>
+      <label for="login-email">Email</label>
+      <input type="email" id="login-email" required>
+      <label for="login-sandi">Kata sandi</label>
+      <input type="password" id="login-sandi" required>
+      <p><button type="button" class="tautan" id="lupa">Lupa kata sandi?</button></p>
+      <button class="btn btn-gelap penuh">Masuk</button>
+      <p class="pesan" id="pesan-login" role="status"></p>
+      <p class="rata-tengah">Belum punya akun? <a href="#registrasi">Daftar</a></p>
+    </form>
+  </main>
+
+  <!-- Registrasi -->
+  <main class="halaman tengah" id="registrasi">
+    <form class="kartu form-akun" id="form-registrasi">
+      <h2>Registrasi</h2>
+      <label for="reg-nama">Nama lengkap</label>
+      <input type="text" id="reg-nama" required>
+      <label for="reg-email">Email</label>
+      <input type="email" id="reg-email" required>
+      <label for="reg-telepon">Nomor telepon</label>
+      <input type="tel" id="reg-telepon" pattern="[0-9+ ]{9,16}" required>
+      <label for="reg-sandi">Kata sandi</label>
+      <input type="password" id="reg-sandi" minlength="8" required>
+      <label for="reg-konfirmasi">Konfirmasi kata sandi</label>
+      <input type="password" id="reg-konfirmasi" minlength="8" required>
+      <button class="btn btn-gelap penuh">Daftar</button>
+      <p class="pesan" id="pesan-registrasi" role="status"></p>
+      <p class="rata-tengah">Sudah punya akun? <a href="#login">Login</a></p>
+    </form>
+  </main>
+
+  <!-- Dialog Pesan Paket & Promo -->
+<dialog id="dialog-paket-user" class="lw-dialog">
+  <form id="form-pesan-paket">
+    <h3 id="judul-paket-user">Pesan Paket</h3>
+    <p id="destinasi-paket-user"></p>
+    <p>Harga: <strong id="harga-paket-user">Rp 0</strong></p>
+
+    <label for="tanggal-paket">Tanggal kunjungan</label>
+    <input type="date" id="tanggal-paket" required>
+
+    <label for="jumlah-paket">Jumlah orang / paket</label>
+    <input type="number" id="jumlah-paket" min="1" value="1" required>
+
+    <p>Total: <strong id="total-paket-user">Rp 0</strong></p>
+    <p class="pesan" id="pesan-paket-user" role="status"></p>
+
+    <div class="aksi-dialog">
+      <button type="button" class="btn" id="btn-batal-paket-user">Batal</button>
+      <button type="submit" class="btn btn-gelap">Konfirmasi Pesan</button>
+    </div>
+  </form>
+</dialog>
+
+  <script src="JS/storage.js"></script>
+  <script src="JS/notif.js"></script>
+  <script src="JS/user.js"></script>
+</body>
+</html>

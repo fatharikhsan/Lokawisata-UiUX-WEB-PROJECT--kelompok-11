@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LokaWisata - Dashboard Admin</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/overlayscrollbars@2.17.1/styles/overlayscrollbars.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/admin-lte@4.10.5/dist/css/adminlte.min.css" />
+
+  <link rel="stylesheet" href="css/lokawisata.css">
+  <link rel="stylesheet" href="css/admin_override.css">
+
+</head>
+<body class="layout-fixed sidebar-expand-lg bg-body-tertiary">
+  <div class="app-wrapper">
+    <!-- Sidebar AdminLTE -->
+    <aside class="app-sidebar bg-body-secondary shadow" data-bs-theme="light">
+      <div class="sidebar-brand p-3 border-bottom">
+        <a href="admin.html" class="brand-link text-decoration-none">
+          <span class="brand-text fw-bold">LokaWisata Admin</span>
+        </a>
+      </div>
+      <div class="sidebar-wrapper p-2">
+        <nav class="nav flex-column gap-1">
+          <button type="button" class="nav-link text-start tautan menu-admin aktif-menu" data-tab="destinasi">1. Destinasi</button>
+          <button type="button" class="nav-link text-start tautan menu-admin" data-tab="paket">2. Paket &amp; Promo</button>
+          <button type="button" class="nav-link text-start tautan menu-admin" data-tab="booking">3. Booking &amp; Event</button>
+          <hr class="my-2">
+          <a class="nav-link text-start" href="index.html">Lihat Halaman User</a>
+          <button type="button" class="nav-link text-start tautan" id="btn-reset-demo">Reset Data Awal</button>
+          <button type="button" class="nav-link text-start tautan" id="admin-keluar">Keluar</button>
+        </nav>
+      </div>
+    </aside>
+
+    <!-- Konten Utama AdminLTE -->
+    <main class="app-main" id="admin">
+      <div class="app-content p-3 p-md-4">
+        <div class="container-fluid">
+          <h1>Dashboard Admin</h1>
+          <div class="statistik">
+            <div class="kartu">Total Destinasi<b id="stat-destinasi">0</b></div>
+            <div class="kartu">Total Tiket Terpesan<b id="stat-tiket">0</b></div>
+            <div class="kartu">Pengguna Terdaftar<b id="stat-pengguna">0</b></div>
+          </div>
+
+          <!-- CRUD & Tabel 1: Destinasi -->
+          <div class="tab-admin" id="tab-destinasi">
+            <div class="aksi-bar">
+              <input type="search" id="cari-destinasi-admin" placeholder="Cari nama, lokasi, atau kategori destinasi...">
+              <button type="button" class="btn btn-gelap" id="btn-tambah-destinasi">+ Tambah Destinasi</button>
+            </div>
+            <div class="tabel-wadah">
+              <table>
+                <thead>
+                  <tr><th>Foto</th><th>Nama Destinasi</th><th>Lokasi</th><th>Kategori</th><th>Harga</th><th>Status</th><th>Aksi</th></tr>
+                </thead>
+                <tbody id="tabel-destinasi-admin"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- CRUD & Tabel 2: Paket & Promo -->
+          <div class="tab-admin" id="tab-paket" hidden>
+            <div class="aksi-bar">
+              <input type="search" id="cari-paket-admin" placeholder="Cari kode, nama paket, atau destinasi...">
+              <button type="button" class="btn btn-gelap" id="btn-tambah-paket">+ Tambah Paket / Promo</button>
+            </div>
+            <div class="tabel-wadah">
+              <table>
+                <thead>
+                  <tr><th>Kode</th><th>Nama Paket</th><th>Destinasi</th><th>Harga Paket</th><th>Status</th><th>Aksi</th></tr>
+                </thead>
+                <tbody id="tabel-paket-admin"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- CRUD & Tabel 3: Booking & Event -->
+          <div class="tab-admin" id="tab-booking" hidden>
+            <div class="aksi-bar">
+              <input type="search" id="cari-booking-admin" placeholder="Cari kode booking, nama, atau destinasi...">
+              <button type="button" class="btn btn-gelap" id="btn-tambah-booking">+ Tambah Booking / Event</button>
+            </div>
+            <div class="tabel-wadah">
+              <table>
+                <thead>
+                  <tr><th>Kode</th><th>Pengunjung / Event</th><th>Destinasi</th><th>Tanggal</th><th>Tiket</th><th>Total</th><th>Status</th><th>Aksi</th></tr>
+                </thead>
+                <tbody id="tabel-booking-admin"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Dialog CRUD 1: Destinasi -->
+  <dialog id="dialog-destinasi" class="lw-dialog">
+    <form id="form-destinasi">
+      <h3 id="judul-dialog-destinasi">Tambah Destinasi</h3>
+      <label for="d-nama">Nama destinasi</label>
+      <input type="text" id="d-nama" required>
+      <label for="d-lokasi">Lokasi</label>
+      <input type="text" id="d-lokasi" required>
+      <label for="d-kategori">Kategori</label>
+      <select id="d-kategori">
+        <option>Alam</option><option>Budaya</option><option>Kuliner</option>
+      </select>
+      <label for="d-harga">Harga tiket (Rp)</label>
+      <input type="number" id="d-harga" min="0" required>
+      <label for="d-status">Status</label>
+      <select id="d-status">
+        <option>Aktif</option><option>Nonaktif</option>
+      </select>
+      <label for="d-foto-file">Upload gambar (opsional, otomatis dikompres)</label>
+      <input type="file" id="d-foto-file" accept="image/*">
+      <label for="d-foto-url">Atau URL / path gambar</label>
+      <input type="text" id="d-foto-url" placeholder="Contoh: img/pantai.jpg atau https://...">
+      <div class="kotak-gambar preview-foto" id="d-preview">[ Belum ada gambar ]</div>
+      <div class="aksi-dialog">
+        <button type="button" class="btn" id="btn-batal-destinasi">Batal</button>
+        <button type="submit" class="btn btn-gelap">Simpan</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Dialog CRUD 2: Paket & Promo -->
+  <dialog id="dialog-paket" class="lw-dialog">
+    <form id="form-paket">
+      <h3 id="judul-dialog-paket">Tambah Paket / Promo</h3>
+      <label for="p-kode">Kode paket</label>
+      <input type="text" id="p-kode" placeholder="Contoh: PKT-FAMILY" required>
+      <label for="p-nama">Nama paket / promo</label>
+      <input type="text" id="p-nama" required>
+      <label>Destinasi dalam paket (pilih 1 atau lebih)</label>
+      <div id="p-destinasi-list" class="d-flex flex-column gap-1 border rounded p-2" style="max-height: 180px; overflow-y: auto;"></div>
+      <label for="p-harga">Harga paket (Rp)</label>
+      <input type="number" id="p-harga" min="0" required>
+      <label for="p-status">Status</label>
+      <select id="p-status">
+        <option>Aktif</option><option>Nonaktif</option>
+      </select>
+      <div class="aksi-dialog">
+        <button type="button" class="btn" id="btn-batal-paket">Batal</button>
+        <button type="submit" class="btn btn-gelap">Simpan</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Dialog CRUD 3: Booking / Event -->
+  <dialog id="dialog-booking" class="lw-dialog">
+    <form id="form-booking">
+      <h3 id="judul-dialog-booking">Tambah Booking / Event</h3>
+      <label for="b-nama">Nama pengunjung / event</label>
+      <input type="text" id="b-nama" required>
+      <label for="b-email">Email / Kontak</label>
+      <input type="text" id="b-email" placeholder="opsional@contoh.com">
+      <label for="b-destinasi">Destinasi</label>
+      <select id="b-destinasi"></select>
+      <label for="b-tanggal">Tanggal</label>
+      <input type="date" id="b-tanggal" required>
+      <label for="b-jumlah">Jumlah tiket / kuota</label>
+      <input type="number" id="b-jumlah" min="1" required>
+      <label for="b-total">Total biaya (Rp)</label>
+      <input type="number" id="b-total" min="0" required>
+      <p class="form-text">Otomatis terisi dari harga × jumlah; boleh diubah manual untuk harga khusus/rombongan.</p>
+      <label for="b-status">Status</label>
+      <select id="b-status">
+        <option>Terkonfirmasi</option>
+        <option>Menunggu Konfirmasi</option>
+        <option>Selesai</option>
+      </select>
+      <div class="aksi-dialog">
+        <button type="button" class="btn" id="btn-batal-booking">Batal</button>
+        <button type="submit" class="btn btn-gelap">Simpan</button>
+      </div>
+    </form>
+  </dialog>
+  <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/admin-lte@4.10.5/dist/js/adminlte.min.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="JS/notif.js"></script>
+  <script src="js/admin.js"></script>
+</body>

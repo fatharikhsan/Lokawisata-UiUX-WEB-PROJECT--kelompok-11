@@ -1,0 +1,147 @@
+/* 1. Pastikan [hidden] selalu menang atas display bawaan AdminLTE/Bootstrap */
+[hidden] {
+  display: none !important;
+}
+
+/* 2. Penyesuaian tema LokaWisata di area AdminLTE */
+.content-wrapper,
+.main-footer {
+  background-color: #eef1f4;
+  color: #2f3b45;
+}
+
+.main-header.navbar {
+  background-color: #e3f4fd;
+  border-bottom: 3px solid #5bb8e8;
+}
+
+.brand-link,
+.content-header h1 {
+  color: #1f6f9c;
+}
+
+/* 3. Thumbnail & preview gambar CRUD Destinasi */
+.thumb-admin {
+  width: 64px;
+  height: 44px;
+  object-fit: cover;
+  border-radius: 6px;
+  display: block;
+}
+
+.preview-foto {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 140px;
+  margin-top: 12px;
+  background: #eef1f4;
+  border: 2px dashed #5bb8e8;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.preview-foto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* 4. Native <dialog> agar tetap rapi di atas AdminLTE */
+dialog.lw-dialog {
+  width: min(420px, 92vw);
+  border: 1px solid #cfd6dd;
+  border-radius: 12px;
+  padding: 20px;
+  background: #fff;
+  box-shadow: 0 10px 30px rgba(47, 59, 69, 0.18);
+}
+
+dialog.lw-dialog::backdrop {
+  background: rgba(16, 44, 61, 0.45);
+}
+
+.aksi-dialog {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+/* 5. Cegah tabel & tab meluber di layar kecil */
+.tabel-wadah {
+  overflow-x: auto;
+}
+
+.menu-admin.aktif-menu {
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.halaman.admin.aktif {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  min-height: 100vh;
+}
+
+.admin aside {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 20px;
+  background: #e3f4fd;
+  border-right: 3px solid #5bb8e8;
+}
+
+.admin aside .tautan,
+.admin aside a {
+  text-align: left;
+  width: 100%;
+}
+
+@media (max-width: 700px) {
+  .halaman.admin.aktif {
+    display: block;
+  }
+  .admin aside {
+    flex-direction: row;
+    flex-wrap: wrap;
+    border-right: 0;
+    border-bottom: 3px solid #5bb8e8;
+  }
+  
+}
+
+/* Tutup blok @media (max-width: 700px) dulu, lalu taruh di luar */
+dialog.lw-dialog,
+dialog.lw-dialog form,
+dialog.lw-dialog label,
+dialog.lw-dialog input,
+dialog.lw-dialog select,
+dialog.lw-dialog textarea,
+dialog.lw-dialog button {
+  color-scheme: light;
+}
+
+dialog.lw-dialog,
+dialog.lw-dialog form {
+  background-color: #ffffff;
+  color: #111827;
+}
+
+dialog.lw-dialog input,
+dialog.lw-dialog select,
+dialog.lw-dialog textarea {
+  color: #111827 !important;
+  -webkit-text-fill-color: #111827 !important;
+  background-color: #ffffff !important;
+  caret-color: #111827 !important;
+}
+
+dialog.lw-dialog input::placeholder,
+dialog.lw-dialog textarea::placeholder {
+  color: #6b7280 !important;
+  -webkit-text-fill-color: #6b7280 !important;
+  opacity: 1;
+}

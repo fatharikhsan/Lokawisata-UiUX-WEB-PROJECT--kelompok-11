@@ -91,6 +91,16 @@ dialog.lw-alert::backdrop {
   justify-content: flex-end;
 }
 
+main.halaman[hidden],
+.tab-admin[hidden] {
+  display: none !important;
+}
+
+dialog.lw-dialog:not([open]),
+dialog.lw-alert:not([open]) {
+  display: none;
+}
+
 
 /* Carousel geser */
 .carousel-wadah {
